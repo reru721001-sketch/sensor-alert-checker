@@ -18,7 +18,7 @@ def summarize(records):
         "기록 수": f"{len(records)}건",
         "평균 온도": f"{mean(t for _, t in records):.1f}°C",
         "최고 온도": f"{peak:.1f}°C ({peak_time})",
-        "58도 초과": f"{sum(t > LIMIT for _, t in records)}회",
+        f"경보 횟수({LIMIT}도 초과)": f"{sum(t > LIMIT for _, t in records)}회",
     }
 
 
