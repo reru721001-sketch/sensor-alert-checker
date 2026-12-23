@@ -31,6 +31,11 @@ def main():
     summary = summarize(records)
     for label, value in summary.items():
         print(f"{label}: {value}")
+    print("\n시간별 온도")
+    for time, temp in records:
+        bar = "■" * max(0, int(temp - 45))
+        warning = " 경보" if temp > LIMIT else ""
+        print(f"{time} {temp:4.1f}°C {bar}{warning}")
 
 
 if __name__ == "__main__":
